@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAF | Premium Roblox GFX Artist</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Floating Blue Glitter Particles -->
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">ZAF</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="thumbnails.html">Thumbnails</a></li>
+                <li><a href="icons.html">Icons</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="hero-section">
+        <!-- Animated Glitter Overlay -->
+        <canvas id="glitterCanvas" class="glitter-canvas"></canvas>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+
+                <h1 class="glitch" data-text="ROBLOX GFX">ROBLOX GFX</h1>
+
+                <!-- Badge now sits right below the h1 -->
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span class="badge-text">HIGH CTR GFX MAKER</span>
+                </div>
+                
+                <!-- Name Section with Special Effect -->
+                <div class="name-section">
+                    <span class="by-text">BY</span>
+                    <span class="name-highlight">ZAF</span>
+                </div>
+                
+                <p class="subtitle">Professional Graphics & Thumbnails That Make Your Game Stand Out</p>
+                
+                <!-- Enhanced CTA with icons -->
+                <div class="cta-buttons">
+                    <a href="thumbnails.html" class="btn btn-primary">
+                        <span class="btn-icon">⚡</span>
+                        <span>View Thumbnails</span>
+                        <span class="btn-shine"></span>
+                    </a>
+                    <a href="icons.html" class="btn btn-secondary">
+                        <span class="btn-icon">🎨</span>
+                        <span>View Icons</span>
+                        <span class="btn-shine"></span>
+                    </a>
+                </div>
+
+                <!-- Stats Counter -->
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-number" data-count="50">0</span>
+                        <span class="hero-stat-label">Projects</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number" data-count="100">0</span>
+                        <span class="hero-stat-label">Quality</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number" data-count="24">0</span>
+                        <span class="hero-stat-label">Support</span>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </main>
+
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">About ZAF</h2>
+            <div class="about-content">
+                <div class="profile-image-container">
+                    <div class="profile-image">
+                        <img id="profilePic" src="https://via.placeholder.com/420x420/1a1a1a/06b6d4?text=ZAF" alt="ZAF Profile Picture">
+                        <!-- Hexagon Border Effect -->
+                        <svg class="profile-hexagon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="hexGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#0891b2;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <polygon points="50 1 95 25 95 75 50 99 5 75 5 25" fill="none" stroke="url(#hexGradient)" stroke-width="0.5"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3 id="aboutName">ZAF</h3>
+                    <div class="title-underline"></div>
+                    <p id="aboutDescription">
+                        I'm a passionate Roblox GFX artist specializing in creating stunning thumbnails and icons. 
+                        With years of experience in digital art and game graphics, I bring your vision to life with 
+                        professional quality designs. Each piece is crafted with attention to detail and optimized 
+                        for maximum impact.
+                    </p>
+                    
+                    <!-- Skills Tags -->
+                    <div class="skills-tags">
+                        <span class="skill-tag">Blender</span>
+                        <span class="skill-tag">Photoshop</span>
+                        <span class="skill-tag">3D Design</span>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-number">30+</span>
+                            <span class="stat-label">Thumbnails</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">20+</span>
+                            <span class="stat-label">Icons</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Quality</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose ZAF?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Quick turnaround times without compromising on quality</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Pixel Perfect</h3>
+                    <p>Every detail matters in creating stunning visuals</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3>Premium Quality</h3>
+                    <p>Industry-leading standards for all deliverables</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Game Ready</h3>
+                    <p>Optimized for Roblox's platform requirements</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 ZAF GFX Portfolio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // ABOUT SECTION CONFIGURATION - EDIT HERE
+        // ============================================
+        
+        const aboutConfig = {
+            name: "ZAF",
+            description: "I'm a passionate Roblox GFX artist specializing in creating stunning thumbnails and icons. With years of experience in digital art and game graphics, I bring your vision to life with professional quality designs. Each piece is crafted with attention to detail and optimized for maximum impact.",
+            profileImage: "https://i.ibb.co/yn4tFMfX/zaf.webp"
+            // To use your own image:
+            // 1. Upload your image to an image hosting service (imgur, etc.)
+            // 2. Replace the URL above with your image URL
+            // Example: profileImage: "https://i.imgur.com/yourimage.png"
+        };
+
+        // ============================================
+        // BLUE GLITTER PARTICLES SYSTEM
+        // ============================================
+        
+        class Particle {
+            constructor(canvas) {
+                this.canvas = canvas;
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * this.canvas.width;
+                this.y = Math.random() * this.canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                this.opacity = Math.random() * 0.5 + 0.2;
+                this.pulse = Math.random() * Math.PI * 2;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.pulse += 0.02;
+
+                if (this.x < 0 || this.x > this.canvas.width || 
+                    this.y < 0 || this.y > this.canvas.height) {
+                    this.reset();
+                }
+            }
+
+            draw(ctx) {
+                const pulseOpacity = this.opacity * (0.8 + Math.sin(this.pulse) * 0.2);
+                
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                
+                const gradient = ctx.createRadialGradient(
+                    this.x, this.y, 0,
+                    this.x, this.y, this.size * 2
+                );
+                gradient.addColorStop(0, `rgba(6, 182, 212, ${pulseOpacity})`);
+                gradient.addColorStop(0.5, `rgba(34, 211, 238, ${pulseOpacity * 0.5})`);
+                gradient.addColorStop(1, 'rgba(6, 182, 212, 0)');
+                
+                ctx.fillStyle = gradient;
+                ctx.fill();
+                
+                // Add small star effect
+                if (this.size > 2) {
+                    ctx.fillStyle = `rgba(255, 255, 255, ${pulseOpacity * 0.8})`;
+                    ctx.fillRect(this.x - 0.5, this.y - 0.5, 1, 1);
+                }
+            }
+        }
+
+        // Initialize glitter canvas
+        const glitterCanvas = document.getElementById('glitterCanvas');
+        const glitterCtx = glitterCanvas.glitterContext = glitterCanvas.getContext('2d');
+        let glitterParticles = [];
+
+        function resizeGlitterCanvas() {
+            glitterCanvas.width = window.innerWidth;
+            glitterCanvas.height = window.innerHeight;
+            
+            glitterParticles = [];
+            const particleCount = Math.min(Math.floor((glitterCanvas.width * glitterCanvas.height) / 15000), 100);
+            for (let i = 0; i < particleCount; i++) {
+                glitterParticles.push(new Particle(glitterCanvas));
+            }
+        }
+
+        function animateGlitter() {
+            glitterCtx.clearRect(0, 0, glitterCanvas.width, glitterCanvas.height);
+            
+            glitterParticles.forEach(particle => {
+                particle.update();
+                particle.draw(glitterCtx);
+            });
+            
+            requestAnimationFrame(animateGlitter);
+        }
+
+        window.addEventListener('resize', resizeGlitterCanvas);
+        resizeGlitterCanvas();
+        animateGlitter();
+
+        // ============================================
+        // FLOATING PARTICLES (3D effect)
+        // ============================================
+        
+        const particlesContainer = document.getElementById('particlesContainer');
+        
+        function createFloatingParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'floating-particle';
+            
+            const size = Math.random() * 4 + 2;
+            const startX = Math.random() * 100;
+            const endX = startX + (Math.random() * 20 - 10);
+            const duration = Math.random() * 10 + 15;
+            const delay = Math.random() * 5;
+            
+            particle.style.cssText = `
+                width: ${size}px;
+                height: ${size}px;
+                left: ${startX}%;
+                animation: floatUp ${duration}s ${delay}s infinite;
+                --end-x: ${endX}%;
+            `;
+            
+            particlesContainer.appendChild(particle);
+        }
+
+        // Create 30 floating particles
+        for (let i = 0; i < 30; i++) {
+            createFloatingParticle();
+        }
+
+        // ============================================
+        // COUNTER ANIMATION
+        // ============================================
+        
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const duration = 2000;
+            const stepTime = duration / 100;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (target === 100 ? '%' : '+');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (target === 100 ? '%' : '+');
+                }
+            }, stepTime);
+        }
+
+        // Trigger counter animation when hero stats are in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    document.querySelectorAll('.hero-stat-number').forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-count'));
+                        animateCounter(counter, target);
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const heroStats = document.querySelector('.hero-stats');
+        if (heroStats) {
+            observer.observe(heroStats);
+        }
+
+        // ============================================
+        // SMOOTH SCROLL & NAVBAR
+        // ============================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAboutSection();
+            addSmoothScroll();
+            initScrollIndicator();
+        });
+
+        function loadAboutSection() {
+            const nameElement = document.getElementById('aboutName');
+            const descElement = document.getElementById('aboutDescription');
+            const profilePicElement = document.getElementById('profilePic');
+            
+            if (nameElement && aboutConfig) {
+                nameElement.textContent = aboutConfig.name;
+            }
+            
+            if (descElement && aboutConfig) {
+                descElement.textContent = aboutConfig.description;
+            }
+            
+            if (profilePicElement && aboutConfig) {
+                profilePicElement.src = aboutConfig.profileImage;
+                profilePicElement.alt = aboutConfig.name;
+            }
+        }
+
+        function addSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href !== '#') {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    }
+                });
+            });
+        }
+
+        function initScrollIndicator() {
+            const scrollIndicator = document.querySelector('.scroll-indicator');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    scrollIndicator.style.opacity = '0';
+                } else {
+                    scrollIndicator.style.opacity = '1';
+                }
+            });
+        }
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ============================================
+        // MOUSE FOLLOW EFFECT (Subtle glow)
+        // ============================================
+        
+        let mouseX = 0;
+        let mouseY = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        // Add button shine effect on hover
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const shine = btn.querySelector('.btn-shine');
+                if (shine) {
+                    shine.style.left = x + 'px';
+                    shine.style.top = y + 'px';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

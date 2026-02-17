@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thumbnails | GFX Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">GFX PORTFOLIO</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="thumbnails.html" class="active">Thumbnails</a></li>
+                <li><a href="icons.html">Icons</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="gallery-page">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Thumbnails</h1>
+                <p class="page-description">Professional Roblox game thumbnails designed to attract players</p>
+            </div>
+
+            <div class="gallery-grid" id="thumbnailsGrid">
+                <!-- Thumbnails will be loaded dynamically -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightboxImg">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 GFX Portfolio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // THUMBNAILS CONFIGURATION - EDIT HERE
+        // ============================================
+        // visible: true/false - Controls if the thumbnail appears on the website
+        // image: Your image URL - Upload to imgur or other hosting service
+        // title: Caption for the thumbnail
+        
+        const thumbnailsConfig = [
+            { id: 1, visible: true, image: "https://i.ibb.co/0yt2PjSv/z1.png", title: "Plants Incremental" },
+            { id: 2, visible: true, image: "https://i.ibb.co/ynFybPVb/z2.png", title: "Client Commission" },
+            { id: 3, visible: true, image: "https://i.ibb.co/Ld7jX4Md/z3.png", title: "Escape Flood For Brainrot" },
+            { id: 4, visible: true, image: "https://i.ibb.co/6RRQ13cY/z4.png", title: "Escape Flood For Brainrot" },
+            { id: 5, visible: true, image: "https://i.ibb.co/9HMJyJfR/z5.png", title: "Fight Sammy For Brainrot" },
+            { id: 6, visible: true, image: "https://i.ibb.co/tpmGtbDY/z6.png", title: "Escape Police For LuckyBlocks" },
+            { id: 7, visible: true, image: "https://i.ibb.co/B2M0X73b/z7.png", title: "Build Your Kingdom" },
+            { id: 8, visible: true, image: "https://i.ibb.co/Hp2smS5x/z8.png", title: "Aura Edit TAGG" },
+            { id: 9, visible: true, image: "https://i.ibb.co/XxFCn5MG/z9.png", title: "Dont Touch My Brainrot" },
+            { id: 10, visible: true, image: "https://i.ibb.co/0VMGBKFg/z10.png", title: "Locker RNG" },
+            { id: 11, visible: true, image: "https://i.ibb.co/G4SBwhtb/z11.png", title: "Locker RNG" },
+            { id: 12, visible: true, image: "https://i.ibb.co/0R0j1HfM/z12.png", title: "Locker RNG" },
+            { id: 13, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+13", title: "Thumbnail 13" },
+            { id: 14, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+14", title: "Thumbnail 14" },
+            { id: 15, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+15", title: "Thumbnail 15" },
+            { id: 16, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+16", title: "Thumbnail 16" },
+            { id: 17, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+17", title: "Thumbnail 17" },
+            { id: 18, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+18", title: "Thumbnail 18" },
+            { id: 19, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+19", title: "Thumbnail 19" },
+            { id: 20, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+20", title: "Thumbnail 20" },
+            { id: 21, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+21", title: "Thumbnail 21" },
+            { id: 22, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+22", title: "Thumbnail 22" },
+            { id: 23, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+23", title: "Thumbnail 23" },
+            { id: 24, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+24", title: "Thumbnail 24" },
+            { id: 25, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+25", title: "Thumbnail 25" },
+            { id: 26, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+26", title: "Thumbnail 26" },
+            { id: 27, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+27", title: "Thumbnail 27" },
+            { id: 28, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+28", title: "Thumbnail 28" },
+            { id: 29, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+29", title: "Thumbnail 29" },
+            { id: 30, visible: false, image: "https://via.placeholder.com/600x400/1a1a1a/0ea5e9?text=Thumbnail+30", title: "Thumbnail 30" }
+        ];
+
+        // ============================================
+        // SCRIPT - DO NOT EDIT BELOW THIS LINE
+        // ============================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadThumbnails();
+            initLightbox();
+            addScrollAnimations();
+        });
+
+        function loadThumbnails() {
+            const grid = document.getElementById('thumbnailsGrid');
+            if (!grid) return;
+            
+            const visibleThumbnails = thumbnailsConfig.filter(item => item.visible);
+            
+            if (visibleThumbnails.length === 0) {
+                grid.innerHTML = '<div class="empty-state"><p>No thumbnails to display yet. Check back soon!</p></div>';
+                return;
+            }
+            
+            visibleThumbnails.forEach((thumbnail, index) => {
+                const item = createGalleryItem(thumbnail, index);
+                grid.appendChild(item);
+            });
+        }
+
+        function createGalleryItem(item, index) {
+            const galleryItem = document.createElement('div');
+            galleryItem.className = 'gallery-item';
+            galleryItem.style.animationDelay = `${index * 0.1}s`;
+            
+            const img = document.createElement('img');
+            img.src = item.image;
+            img.alt = item.title;
+            img.loading = 'lazy';
+            
+            const overlay = document.createElement('div');
+            overlay.className = 'gallery-overlay';
+            
+            const title = document.createElement('div');
+            title.className = 'gallery-title';
+            title.textContent = item.title;
+            
+            overlay.appendChild(title);
+            galleryItem.appendChild(img);
+            galleryItem.appendChild(overlay);
+            
+            galleryItem.addEventListener('click', function() {
+                openLightbox(item.image, item.title);
+            });
+            
+            return galleryItem;
+        }
+
+        function initLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            const closeBtn = document.querySelector('.lightbox-close');
+            
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeLightbox);
+            }
+            
+            if (lightbox) {
+                lightbox.addEventListener('click', function(e) {
+                    if (e.target === lightbox) {
+                        closeLightbox();
+                    }
+                });
+            }
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                }
+            });
+        }
+
+        function openLightbox(imageSrc, caption) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            
+            if (lightbox && lightboxImg) {
+                lightboxImg.src = imageSrc;
+                lightboxCaption.textContent = caption;
+                lightbox.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                
+                setTimeout(() => {
+                    lightbox.classList.add('active');
+                }, 10);
+            }
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox) {
+                lightbox.classList.remove('active');
+                setTimeout(() => {
+                    lightbox.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }, 300);
+            }
+        }
+
+        function addScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                observer.observe(item);
+            });
+        }
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
